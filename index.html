@@ -8,14 +8,19 @@
 
 <title>Vinod's Magical Books</title>
 
+<meta name="description" content="Discover creative colouring books, spooky stories and mysterious adventures at Vinod's Magical Books.">
+
 <style>
 
-/* GENERAL SETTINGS */
+/* GENERAL */
 
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
+}
+
+html {
     scroll-behavior: smooth;
 }
 
@@ -23,22 +28,24 @@ body {
     font-family: Georgia, serif;
     color: #49315e;
 
-    background-image:
-    linear-gradient(#ffffff55, #ffffff55),
-    url("./images/background.jpg"); 
+    background:
+    linear-gradient(#ffffff66, #ffffff66),
+    url("images/background.jpg");
 
     background-size: cover;
     background-position: center;
     background-attachment: fixed;
+
+    overflow-x: hidden;
 }
 
 /* HEADER */
 
 header {
-    min-height: 340px;
+    min-height: 370px;
 
     background:
-    linear-gradient(#68418b77, #68418b77),
+    linear-gradient(#68418b88, #68418b88),
     url("images/banner.jpg");
 
     background-size: cover;
@@ -46,33 +53,65 @@ header {
 
     display: flex;
     flex-direction: column;
-    align-items: center;
     justify-content: center;
+    align-items: center;
 
     text-align: center;
     color: white;
     padding: 30px;
+
+    position: relative;
+    overflow: hidden;
+
+    animation: appear 1.2s ease;
 }
 
 header h1 {
     font-size: 45px;
-    margin-bottom: 15px;
-    text-shadow: 2px 2px 8px #49315e;
+    margin-bottom: 18px;
+    text-shadow: 2px 2px 10px #49315e;
+
+    animation: floatTitle 4s ease-in-out infinite;
 }
 
 header p {
     font-size: 18px;
+    line-height: 1.7;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(-25px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@keyframes floatTitle {
+    0%, 100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
+    }
 }
 
 /* NAVIGATION */
 
 nav {
-    background: #754b96;
+    background: #754b96ee;
     padding: 18px;
     text-align: center;
+
     position: sticky;
     top: 0;
-    z-index: 10;
+    z-index: 50;
+
+    backdrop-filter: blur(10px);
+    box-shadow: 0 4px 15px #49315e22;
 }
 
 nav a {
@@ -80,46 +119,80 @@ nav a {
     text-decoration: none;
     margin: 0 18px;
     font-size: 16px;
+
+    display: inline-block;
     transition: 0.3s;
 }
 
 nav a:hover {
     color: #ffd8f3;
+    transform: translateY(-3px);
 }
 
-/* INTRODUCTION */
+/* HERO */
 
 .hero {
     text-align: center;
-    padding: 75px 20px;
-    background: #f9edffbb;
-    margin: 35px auto;
+    padding: 75px 25px;
+
+    background: #f9edffdd;
+
+    margin: 40px auto;
     max-width: 900px;
+
     border-radius: 25px;
+    box-shadow: 0 10px 35px #8f69a422;
+
+    animation: appear 1.5s ease;
 }
 
 .hero h2 {
     font-size: 34px;
-    margin-bottom: 18px;
+    margin-bottom: 20px;
 }
 
 .hero p {
     font-size: 17px;
-    line-height: 1.8;
+    line-height: 1.9;
+    max-width: 700px;
+    margin: auto;
+}
+
+/* BUTTON */
+
+.main-button {
+    display: inline-block;
+    margin-top: 25px;
+
+    background: #8756aa;
+    color: white;
+
+    padding: 13px 28px;
+    border-radius: 30px;
+
+    text-decoration: none;
+    transition: 0.3s;
+}
+
+.main-button:hover {
+    background: #573278;
+    transform: scale(1.06);
 }
 
 /* BOOK SECTION */
 
 .books-section {
-    padding: 55px 7%;
-    background: #f8effdcc;
+    padding: 65px 7%;
+    background: #f8effde8;
 }
 
 .section-title {
     text-align: center;
     font-size: 35px;
-    margin-bottom: 40px;
+    margin-bottom: 45px;
 }
+
+/* BOOK GRID */
 
 .books {
     display: grid;
@@ -132,33 +205,89 @@ nav a:hover {
 
 .book {
     background: #ffffffed;
+
     border-radius: 22px;
-    padding: 30px 22px;
+    padding: 25px 22px;
+
     text-align: center;
 
     box-shadow: 0 8px 25px #8f69a433;
 
-    transition: 0.3s;
+    transition: 0.4s;
+
+    overflow: hidden;
 }
 
 .book:hover {
-    transform: translateY(-9px);
-    box-shadow: 0 12px 30px #8f69a455;
+    transform: translateY(-12px) scale(1.02);
+    box-shadow: 0 18px 40px #8f69a466;
 }
 
-.book-icon {
-    height: 150px;
+/* BOOK COVER AREA */
+
+.book-cover {
+    width: 100%;
+    height: 260px;
+
+    border-radius: 16px;
+    overflow: hidden;
+
     background: linear-gradient(
-        135deg, #ead5f9, #ffdff0
+        135deg,
+        #ead5f9,
+        #ffdff0
     );
 
-    border-radius: 18px;
     display: flex;
     justify-content: center;
     align-items: center;
-    font-size: 55px;
-    margin-bottom: 22px;
+
+    margin-bottom: 23px;
+
+    box-shadow: 0 7px 20px #8f69a433;
+
+    transition: 0.4s;
 }
+
+.book:hover .book-cover {
+    box-shadow: 0 10px 28px #a879c766;
+}
+
+.book-cover img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    display: block;
+
+    transition: transform 0.5s;
+}
+
+.book:hover .book-cover img {
+    transform: scale(1.06);
+}
+
+/* PLACEHOLDERS UNTIL COVERS ARE ADDED */
+
+.cover-placeholder {
+    font-size: 65px;
+    text-align: center;
+}
+
+/* INDIVIDUAL BOOK THEMES */
+
+.book:nth-child(1) {
+    border-top: 5px solid #e5a5d2;
+}
+
+.book:nth-child(2) {
+    border-top: 5px solid #65517c;
+}
+
+.book:nth-child(3) {
+    border-top: 5px solid #a88b62;
+}
+
+/* BOOK TEXT */
 
 .book h3 {
     font-size: 22px;
@@ -171,29 +300,34 @@ nav a:hover {
     margin-bottom: 23px;
 }
 
-/* BUTTONS */
+/* BOOK BUTTONS */
 
 .book a {
     display: inline-block;
+
     background: #8756aa;
     color: white;
+
     padding: 12px 24px;
     border-radius: 25px;
+
     text-decoration: none;
     transition: 0.3s;
 }
 
 .book a:hover {
     background: #573278;
+    transform: scale(1.07);
+    box-shadow: 0 5px 15px #8756aa66;
 }
 
-/* ABOUT SECTION */
+/* ABOUT */
 
 .about {
     padding: 75px 20px;
 
     background:
-    linear-gradient(#ead8f5aa, #ead8f5aa),
+    linear-gradient(#ead8f5bb, #ead8f5bb),
     url("images/footer.jpg");
 
     background-size: cover;
@@ -210,6 +344,7 @@ nav a:hover {
 .about p {
     max-width: 650px;
     margin: auto;
+
     font-size: 17px;
     line-height: 1.9;
 }
@@ -219,21 +354,66 @@ nav a:hover {
 footer {
     background: #70458e;
     color: white;
+
     text-align: center;
     padding: 30px 15px;
+
     line-height: 2;
 }
 
-/* MOBILE RESPONSIVE */
+/* SPARKLES */
+
+.sparkle {
+    position: fixed;
+    z-index: 20;
+
+    pointer-events: none;
+    color: #c58be9;
+
+    text-shadow: 0 0 10px #d9aaff;
+
+    animation: sparkleFloat 5s ease-in-out infinite;
+}
+
+@keyframes sparkleFloat {
+    0%, 100% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0.25;
+    }
+
+    50% {
+        transform: translateY(-25px) rotate(30deg);
+        opacity: 0.9;
+    }
+}
+
+/* SCROLL REVEAL */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(35px);
+
+    transition: 0.8s ease;
+}
+
+.reveal.visible {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+/* MOBILE */
 
 @media (max-width: 600px) {
+
+    header {
+        min-height: 300px;
+    }
 
     header h1 {
         font-size: 32px;
     }
 
     nav a {
-        display: inline-block;
         margin: 7px;
         font-size: 14px;
     }
@@ -245,6 +425,32 @@ footer {
     .section-title {
         font-size: 28px;
     }
+
+    .books-section {
+        padding: 45px 6%;
+    }
+
+    .book-cover {
+        height: 280px;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media (prefers-reduced-motion: reduce) {
+
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
 }
 
 </style>
@@ -255,19 +461,23 @@ footer {
 <!-- HEADER -->
 
 <header>
+
     <h1>✦ Vinod's Magical Books ✦</h1>
 
     <p>
         Every book opens a new world of imagination.
     </p>
+
 </header>
 
 <!-- NAVIGATION -->
 
 <nav>
+
     <a href="#home">Home</a>
     <a href="#books">My Books</a>
     <a href="#about">About</a>
+
 </nav>
 
 <!-- HOME -->
@@ -282,11 +492,15 @@ footer {
         There is a new world waiting on every page!
     </p>
 
+    <a href="#books" class="main-button">
+        Explore My Books ✨
+    </a>
+
 </section>
 
 <!-- BOOKS -->
 
-<section class="books-section" id="books">
+<section class="books-section reveal" id="books">
 
     <h2 class="section-title">
         ✧ Explore My Books ✧
@@ -298,7 +512,9 @@ footer {
 
         <div class="book">
 
-            <div class="book-icon">🎨</div>
+            <div class="book-cover">
+                <div class="cover-placeholder">🎨</div>
+            </div>
 
             <h3>Creative Colouring Books</h3>
 
@@ -308,17 +524,19 @@ footer {
             </p>
 
             <a href="https://www.amazon.com/dp/B0HQ53HL1S"
-               target="_blank" rel="noopener">
-               View Book
+               target="_blank" rel="noopener noreferrer">
+                View Book
             </a>
 
         </div>
 
-        <!-- HORROR BOOK -->
+        <!-- MIDNIGHT FRIGHTS -->
 
         <div class="book">
 
-            <div class="book-icon">🌙</div>
+            <div class="book-cover">
+                <div class="cover-placeholder">🌙</div>
+            </div>
 
             <h3>Midnight Frights</h3>
 
@@ -328,17 +546,19 @@ footer {
             </p>
 
             <a href="https://www.amazon.com/dp/B0HSN2KHR1"
-               target="_blank" rel="noopener">
-               View Book
+               target="_blank" rel="noopener noreferrer">
+                View Book
             </a>
 
         </div>
 
-        <!-- MYSTERY BOOK -->
+        <!-- BLACKWOOD FACTORY -->
 
         <div class="book">
 
-            <div class="book-icon">🏚️</div>
+            <div class="book-cover">
+                <div class="cover-placeholder">🏚️</div>
+            </div>
 
             <h3>The Secret of Blackwood Factory</h3>
 
@@ -348,8 +568,8 @@ footer {
             </p>
 
             <a href="https://www.amazon.com/dp/B0HSWK3GKP"
-               target="_blank" rel="noopener">
-               View Book
+               target="_blank" rel="noopener noreferrer">
+                View Book
             </a>
 
         </div>
@@ -360,7 +580,7 @@ footer {
 
 <!-- ABOUT -->
 
-<section class="about" id="about">
+<section class="about reveal" id="about">
 
     <h2>About My Book World</h2>
 
@@ -383,5 +603,66 @@ footer {
 
 </footer>
 
+<!-- ANIMATION SCRIPT -->
+
+<script>
+
+/* FLOATING SPARKLES */
+
+const symbols = ["✦", "✧", "✶", "⋆"];
+
+for (let i = 0; i < 18; i++) {
+
+    const sparkle = document.createElement("span");
+
+    sparkle.className = "sparkle";
+    sparkle.textContent = symbols[i % symbols.length];
+
+    sparkle.style.left = Math.random() * 100 + "vw";
+    sparkle.style.top = Math.random() * 100 + "vh";
+
+    sparkle.style.fontSize =
+        (10 + Math.random() * 15) + "px";
+
+    sparkle.style.animationDelay =
+        Math.random() * 5 + "s";
+
+    sparkle.style.animationDuration =
+        (4 + Math.random() * 4) + "s";
+
+    document.body.appendChild(sparkle);
+
+}
+
+/* SCROLL ANIMATION */
+
+const observer = new IntersectionObserver(
+    (entries) => {
+
+        entries.forEach(entry => {
+
+            if (entry.isIntersecting) {
+
+                entry.target.classList.add("visible");
+
+                observer.unobserve(entry.target);
+
+            }
+
+        });
+
+    },
+    {
+        threshold: 0.12
+    }
+);
+
+document.querySelectorAll(".reveal").forEach(element => {
+    observer.observe(element);
+});
+
+</script>
+
 </body>
 </html>
+
