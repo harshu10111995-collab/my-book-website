@@ -6,13 +6,27 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-<title>Vinod's Magical Books</title>
+<title>Vinod's Magical Books | A World of Imagination</title>
 
-<meta name="description" content="Discover creative colouring books, spooky stories and mysterious adventures at Vinod's Magical Books.">
+<meta name="description" content="Discover magical stories, creative colouring adventures and mysterious tales at Vinod's Magical Books.">
+
+<meta name="theme-color" content="#eee3f7">
 
 <style>
 
-/* GENERAL */
+/* =================================
+   1. GENERAL SETTINGS
+================================= */
+
+:root {
+    --lavender: #e9ddf5;
+    --pink: #f5dde9;
+    --cream: #fffaf4;
+    --mauve: #b9a1d0;
+    --purple: #795b91;
+    --deep: #49315e;
+    --white: #ffffff;
+}
 
 * {
     margin: 0;
@@ -22,30 +36,99 @@
 
 html {
     scroll-behavior: smooth;
+    scroll-padding-top: 85px;
 }
 
 body {
     font-family: Georgia, serif;
-    color: #49315e;
-
-    background:
-    linear-gradient(#ffffff66, #ffffff66),
-    url("images/background.jpg");
-
-    background-size: cover;
-    background-position: center;
-    background-attachment: fixed;
-
+    color: var(--deep);
+    background: var(--cream);
     overflow-x: hidden;
 }
 
-/* HEADER */
+/* =================================
+   2. DREAMY BACKGROUND
+================================= */
 
-header {
-    min-height: 370px;
+.page-background {
+    position: fixed;
+    inset: 0;
+    z-index: -2;
 
     background:
-    linear-gradient(#68418b88, #68418b88),
+    linear-gradient(
+        120deg,
+        #fff8f4,
+        #f1e6fa,
+        #fce8f0,
+        #eee3f7
+    );
+
+    background-size: 300% 300%;
+    animation: dreamyBackground 18s ease infinite;
+}
+
+@keyframes dreamyBackground {
+    0%, 100% {
+        background-position: 0% 50%;
+    }
+
+    50% {
+        background-position: 100% 50%;
+    }
+}
+
+/* =================================
+   3. FLOATING PARTICLES
+================================= */
+
+#particles {
+    position: fixed;
+    inset: 0;
+    pointer-events: none;
+    z-index: 5;
+    overflow: hidden;
+}
+
+.particle {
+    position: absolute;
+    bottom: -30px;
+
+    color: #b99bd2;
+    opacity: 0;
+
+    animation: particleRise linear infinite;
+}
+
+@keyframes particleRise {
+    0% {
+        transform: translateY(0) rotate(0deg);
+        opacity: 0;
+    }
+
+    15% {
+        opacity: 0.65;
+    }
+
+    80% {
+        opacity: 0.4;
+    }
+
+    100% {
+        transform: translateY(-110vh) rotate(180deg);
+        opacity: 0;
+    }
+}
+
+/* =================================
+   4. HEADER
+================================= */
+
+header {
+    min-height: 420px;
+
+    background:
+    linear-gradient(#49315e66, #49315e66),
     url("images/banner.jpg");
 
     background-size: cover;
@@ -53,278 +136,439 @@ header {
 
     display: flex;
     flex-direction: column;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
 
     text-align: center;
     color: white;
-    padding: 30px;
+
+    padding: 45px 20px;
 
     position: relative;
     overflow: hidden;
+}
 
-    animation: appear 1.2s ease;
+.header-content {
+    max-width: 800px;
+    animation: welcome 1.5s ease both;
+}
+
+.header-label {
+    text-transform: uppercase;
+    letter-spacing: 5px;
+    font-size: 11px;
+    margin-bottom: 25px;
+    color: #f7e5f5;
 }
 
 header h1 {
-    font-size: 45px;
-    margin-bottom: 18px;
-    text-shadow: 2px 2px 10px #49315e;
+    font-size: clamp(36px, 6vw, 58px);
+    line-height: 1.2;
+    margin-bottom: 20px;
 
-    animation: floatTitle 4s ease-in-out infinite;
+    text-shadow: 0 4px 20px #291b38aa;
 }
 
 header p {
     font-size: 18px;
-    line-height: 1.7;
+    line-height: 1.8;
 }
 
-@keyframes appear {
+.header-decoration {
+    margin-top: 25px;
+    font-size: 22px;
+    letter-spacing: 12px;
+    color: #f7dced;
+    animation: gentleFloat 4s ease-in-out infinite;
+}
+
+@keyframes welcome {
     from {
         opacity: 0;
-        transform: translateY(-25px);
+        transform: translateY(30px);
     }
+
     to {
         opacity: 1;
         transform: translateY(0);
     }
 }
 
-@keyframes floatTitle {
+@keyframes gentleFloat {
     0%, 100% {
         transform: translateY(0);
     }
+
     50% {
         transform: translateY(-8px);
     }
 }
 
-/* NAVIGATION */
+/* =================================
+   5. NAVIGATION
+================================= */
 
 nav {
-    background: #754b96ee;
-    padding: 18px;
-    text-align: center;
-
     position: sticky;
     top: 0;
     z-index: 50;
 
-    backdrop-filter: blur(10px);
-    box-shadow: 0 4px 15px #49315e22;
+    padding: 19px 15px;
+    text-align: center;
+
+    background: #fffaf4ed;
+    backdrop-filter: blur(15px);
+
+    border-bottom: 1px solid #e9ddf5;
+    box-shadow: 0 5px 25px #49315e0d;
 }
 
 nav a {
-    color: white;
-    text-decoration: none;
-    margin: 0 18px;
-    font-size: 16px;
-
     display: inline-block;
+
+    margin: 0 19px;
+
+    text-decoration: none;
+    color: var(--deep);
+
+    font-size: 14px;
+    letter-spacing: 1px;
+
     transition: 0.3s;
 }
 
 nav a:hover {
-    color: #ffd8f3;
+    color: #b276a2;
     transform: translateY(-3px);
 }
 
-/* HERO */
+/* =================================
+   6. GENERAL SECTION SETTINGS
+================================= */
 
-.hero {
+.section-label {
+    color: #a17db3;
+    text-transform: uppercase;
+    letter-spacing: 4px;
+    font-size: 11px;
     text-align: center;
-    padding: 75px 25px;
-
-    background: #f9edffdd;
-
-    margin: 40px auto;
-    max-width: 900px;
-
-    border-radius: 25px;
-    box-shadow: 0 10px 35px #8f69a422;
-
-    animation: appear 1.5s ease;
-}
-
-.hero h2 {
-    font-size: 34px;
-    margin-bottom: 20px;
-}
-
-.hero p {
-    font-size: 17px;
-    line-height: 1.9;
-    max-width: 700px;
-    margin: auto;
-}
-
-/* BUTTON */
-
-.main-button {
-    display: inline-block;
-    margin-top: 25px;
-
-    background: #8756aa;
-    color: white;
-
-    padding: 13px 28px;
-    border-radius: 30px;
-
-    text-decoration: none;
-    transition: 0.3s;
-}
-
-.main-button:hover {
-    background: #573278;
-    transform: scale(1.06);
-}
-
-/* BOOK SECTION */
-
-.books-section {
-    padding: 65px 7%;
-    background: #f8effde8;
+    margin-bottom: 15px;
 }
 
 .section-title {
+    font-size: clamp(27px, 4vw, 38px);
+    font-weight: normal;
     text-align: center;
-    font-size: 35px;
-    margin-bottom: 45px;
+    margin-bottom: 20px;
+    line-height: 1.3;
 }
 
-/* BOOK GRID */
+.section-description {
+    max-width: 650px;
+    margin: 0 auto;
+    text-align: center;
+
+    font-size: 16px;
+    line-height: 1.9;
+    color: #766483;
+}
+
+/* =================================
+   7. WELCOME SECTION
+================================= */
+
+.hero {
+    max-width: 1000px;
+    margin: 65px auto;
+    padding: 85px 30px;
+
+    text-align: center;
+
+    background: #ffffffb8;
+
+    border: 1px solid #ffffff;
+    border-radius: 30px;
+
+    box-shadow: 0 15px 50px #76558c12;
+
+    position: relative;
+    overflow: hidden;
+}
+
+.hero::before {
+    content: "✧";
+    position: absolute;
+
+    top: 20px;
+    right: 35px;
+
+    font-size: 40px;
+    color: #d8b6d8;
+    opacity: 0.7;
+}
+
+.hero h2 {
+    font-size: clamp(29px, 4vw, 40px);
+    font-weight: normal;
+    margin-bottom: 25px;
+}
+
+.hero p {
+    max-width: 680px;
+    margin: auto;
+
+    font-size: 16px;
+    line-height: 2;
+    color: #766483;
+}
+
+.main-button {
+    display: inline-block;
+
+    margin-top: 32px;
+    padding: 15px 32px;
+
+    background: #795b91;
+    color: white;
+
+    border-radius: 30px;
+    text-decoration: none;
+
+    font-size: 14px;
+    letter-spacing: 1px;
+
+    box-shadow: 0 8px 20px #795b9133;
+    transition: 0.35s;
+}
+
+.main-button:hover {
+    background: #b17da7;
+    transform: translateY(-4px);
+    box-shadow: 0 12px 25px #795b9144;
+}
+
+/* =================================
+   8. BOOK COLLECTION
+================================= */
+
+.books-section {
+    padding: 85px 7%;
+    background: #fffaf4cc;
+}
 
 .books {
+    max-width: 1200px;
+    margin: 50px auto 0;
+
     display: grid;
+
     grid-template-columns:
-    repeat(auto-fit, minmax(230px, 1fr));
-    gap: 30px;
+    repeat(auto-fit, minmax(250px, 1fr));
+
+    gap: 35px;
 }
 
-/* BOOK CARDS */
+/* =================================
+   9. BOOK CARDS
+================================= */
 
 .book {
-    background: #ffffffed;
+    background: #ffffff;
 
-    border-radius: 22px;
-    padding: 25px 22px;
+    padding: 22px;
+    border-radius: 24px;
 
     text-align: center;
 
-    box-shadow: 0 8px 25px #8f69a433;
+    border: 1px solid #f0e6f2;
 
-    transition: 0.4s;
+    box-shadow: 0 10px 35px #49315e0d;
 
+    transition:
+    transform 0.45s ease,
+    box-shadow 0.45s ease,
+    border-color 0.45s ease;
+
+    position: relative;
     overflow: hidden;
+}
+
+.book::before {
+    content: "";
+    position: absolute;
+
+    width: 180px;
+    height: 180px;
+
+    top: -100px;
+    right: -100px;
+
+    background: #f5dde9;
+    border-radius: 50%;
+
+    opacity: 0.5;
+    transition: 0.5s;
+}
+
+.book:hover::before {
+    transform: scale(1.8);
 }
 
 .book:hover {
-    transform: translateY(-12px) scale(1.02);
-    box-shadow: 0 18px 40px #8f69a466;
+    transform: translateY(-12px);
+    box-shadow: 0 22px 45px #795b9122;
+    border-color: #d9c5e6;
 }
 
-/* BOOK COVER AREA */
+/* BOOK IMAGE AREA */
 
 .book-cover {
+    height: 300px;
     width: 100%;
-    height: 260px;
 
-    border-radius: 16px;
+    border-radius: 17px;
     overflow: hidden;
 
     background: linear-gradient(
-        135deg,
-        #ead5f9,
-        #ffdff0
+        145deg,
+        #eee2f7,
+        #f9e7f0,
+        #fff8ed
     );
 
     display: flex;
-    justify-content: center;
     align-items: center;
+    justify-content: center;
 
-    margin-bottom: 23px;
+    margin-bottom: 25px;
 
-    box-shadow: 0 7px 20px #8f69a433;
+    position: relative;
+    z-index: 1;
+
+    box-shadow: 0 8px 25px #49315e12;
 
     transition: 0.4s;
-}
-
-.book:hover .book-cover {
-    box-shadow: 0 10px 28px #a879c766;
 }
 
 .book-cover img {
     width: 100%;
     height: 100%;
     object-fit: contain;
-    display: block;
-
-    transition: transform 0.5s;
+    transition: transform 0.6s;
 }
 
 .book:hover .book-cover img {
-    transform: scale(1.06);
+    transform: scale(1.055);
 }
-
-/* PLACEHOLDERS UNTIL COVERS ARE ADDED */
 
 .cover-placeholder {
     font-size: 65px;
-    text-align: center;
+    color: #a58ab7;
 }
 
-/* INDIVIDUAL BOOK THEMES */
+/* INDIVIDUAL THEMES */
 
-.book:nth-child(1) {
-    border-top: 5px solid #e5a5d2;
+.book:nth-child(1) .book-cover {
+    background: linear-gradient(145deg, #f7e0ef, #fff3e8);
 }
 
-.book:nth-child(2) {
-    border-top: 5px solid #65517c;
+.book:nth-child(2) .book-cover {
+    background: linear-gradient(145deg, #ded7ed, #eee7f5);
 }
 
-.book:nth-child(3) {
-    border-top: 5px solid #a88b62;
+.book:nth-child(3) .book-cover {
+    background: linear-gradient(145deg, #efe1d1, #f9eee5);
 }
 
-/* BOOK TEXT */
+/* BOOK TITLES AND TEXT */
 
 .book h3 {
-    font-size: 22px;
+    position: relative;
+    z-index: 1;
+
+    font-size: 21px;
+    line-height: 1.5;
+
+    font-weight: normal;
     margin-bottom: 15px;
 }
 
 .book p {
-    font-size: 15px;
-    line-height: 1.7;
-    margin-bottom: 23px;
+    position: relative;
+    z-index: 1;
+
+    font-size: 14px;
+    line-height: 1.9;
+
+    color: #81728a;
+    margin-bottom: 25px;
 }
 
-/* BOOK BUTTONS */
+/* BOOK BUTTON */
 
 .book a {
     display: inline-block;
+    position: relative;
+    z-index: 1;
 
-    background: #8756aa;
+    padding: 12px 27px;
+
+    background: #795b91;
     color: white;
 
-    padding: 12px 24px;
-    border-radius: 25px;
-
+    border-radius: 30px;
     text-decoration: none;
-    transition: 0.3s;
+
+    font-size: 13px;
+    letter-spacing: 0.8px;
+
+    transition: 0.35s;
 }
 
 .book a:hover {
-    background: #573278;
-    transform: scale(1.07);
-    box-shadow: 0 5px 15px #8756aa66;
+    background: #b17da7;
+    transform: translateY(-3px);
+    box-shadow: 0 8px 18px #795b9133;
 }
 
-/* ABOUT */
+/* =================================
+   10. COLLECTION QUOTE
+================================= */
+
+.quote-section {
+    padding: 85px 25px;
+    text-align: center;
+
+    background:
+    linear-gradient(120deg, #eee2f7dd, #f9e7f0dd);
+}
+
+.quote-section p {
+    max-width: 750px;
+    margin: auto;
+
+    font-size: clamp(21px, 3vw, 30px);
+    line-height: 1.7;
+    font-style: italic;
+    color: #654d78;
+}
+
+.quote-section span {
+    display: block;
+    margin-top: 20px;
+
+    color: #987ca9;
+    font-size: 12px;
+    letter-spacing: 3px;
+}
+
+/* =================================
+   11. ABOUT SECTION
+================================= */
 
 .about {
-    padding: 75px 20px;
+    padding: 90px 25px;
+    text-align: center;
 
     background:
     linear-gradient(#ead8f5bb, #ead8f5bb),
@@ -332,68 +576,75 @@ nav a:hover {
 
     background-size: cover;
     background-position: center;
+}
 
-    text-align: center;
+.about-content {
+    max-width: 760px;
+    margin: auto;
+
+    padding: 45px 35px;
+
+    background: #ffffffd9;
+    border-radius: 25px;
+
+    box-shadow: 0 12px 40px #49315e12;
 }
 
 .about h2 {
     font-size: 34px;
-    margin-bottom: 20px;
+    font-weight: normal;
+    margin-bottom: 25px;
 }
 
 .about p {
-    max-width: 650px;
-    margin: auto;
-
-    font-size: 17px;
-    line-height: 1.9;
+    font-size: 15px;
+    line-height: 2.1;
+    color: #766483;
 }
 
-/* FOOTER */
+/* =================================
+   12. FOOTER
+================================= */
 
 footer {
-    background: #70458e;
-    color: white;
+    padding: 55px 20px 30px;
+
+    background: #49315e;
+    color: #f8edf9;
 
     text-align: center;
-    padding: 30px 15px;
-
     line-height: 2;
 }
 
-/* SPARKLES */
-
-.sparkle {
-    position: fixed;
-    z-index: 20;
-
-    pointer-events: none;
-    color: #c58be9;
-
-    text-shadow: 0 0 10px #d9aaff;
-
-    animation: sparkleFloat 5s ease-in-out infinite;
+footer h2 {
+    font-size: 25px;
+    font-weight: normal;
+    margin-bottom: 15px;
 }
 
-@keyframes sparkleFloat {
-    0%, 100% {
-        transform: translateY(0) rotate(0deg);
-        opacity: 0.25;
-    }
-
-    50% {
-        transform: translateY(-25px) rotate(30deg);
-        opacity: 0.9;
-    }
+footer p {
+    font-size: 13px;
+    color: #e1d2eb;
 }
 
-/* SCROLL REVEAL */
+.footer-decoration {
+    color: #d9b4d8;
+    font-size: 20px;
+    letter-spacing: 10px;
+    margin-bottom: 20px;
+}
+
+/* =================================
+   13. SCROLL ANIMATIONS
+================================= */
 
 .reveal {
     opacity: 0;
     transform: translateY(35px);
 
-    transition: 0.8s ease;
+    transition:
+    opacity 0.9s ease,
+    transform 0.9s ease;
 }
 
 .reveal.visible {
@@ -401,41 +652,55 @@ footer {
     transform: translateY(0);
 }
 
-/* MOBILE */
+/* =================================
+   14. MOBILE RESPONSIVE
+================================= */
 
-@media (max-width: 600px) {
+@media (max-width: 650px) {
 
     header {
-        min-height: 300px;
+        min-height: 340px;
     }
 
-    header h1 {
-        font-size: 32px;
+    header p {
+        font-size: 15px;
+    }
+
+    nav {
+        padding: 14px 5px;
     }
 
     nav a {
-        margin: 7px;
-        font-size: 14px;
+        margin: 7px 9px;
+        font-size: 12px;
     }
 
-    .hero h2 {
-        font-size: 27px;
-    }
-
-    .section-title {
-        font-size: 28px;
+    .hero {
+        margin: 30px 15px;
+        padding: 65px 22px;
     }
 
     .books-section {
-        padding: 45px 6%;
+        padding: 65px 20px;
+    }
+
+    .books {
+        grid-template-columns: 1fr;
+        gap: 25px;
     }
 
     .book-cover {
-        height: 280px;
+        height: 320px;
+    }
+
+    .about-content {
+        padding: 35px 22px;
     }
 }
 
-/* ACCESSIBILITY */
+/* =================================
+   15. REDUCED MOTION
+================================= */
 
 @media (prefers-reduced-motion: reduce) {
 
@@ -458,15 +723,32 @@ footer {
 
 <body>
 
+<div class="page-background"></div>
+
+<div id="particles"></div>
+
 <!-- HEADER -->
 
 <header>
 
-    <h1>✦ Vinod's Magical Books ✦</h1>
+    <div class="header-content">
 
-    <p>
-        Every book opens a new world of imagination.
-    </p>
+        <div class="header-label">
+            A LITTLE WORLD OF STORIES
+        </div>
+
+        <h1>Vinod's Magical Books</h1>
+
+        <p>
+            Where imagination blooms and every page
+            holds a beautiful new adventure.
+        </p>
+
+        <div class="header-decoration">
+            ✧ · ✦ · ✧
+        </div>
+
+    </div>
 
 </header>
 
@@ -474,37 +756,59 @@ footer {
 
 <nav>
 
-    <a href="#home">Home</a>
-    <a href="#books">My Books</a>
-    <a href="#about">About</a>
+    <a href="#home">HOME</a>
+    <a href="#books">MY BOOKS</a>
+    <a href="#about">ABOUT</a>
 
 </nav>
 
-<!-- HOME -->
+<!-- WELCOME -->
 
-<section class="hero" id="home">
+<section class="hero reveal" id="home">
 
-    <h2>Welcome to My Book World!</h2>
+    <div class="section-label">
+        WELCOME TO MY WORLD
+    </div>
+
+    <h2>A World Beyond the Pages</h2>
 
     <p>
-        Discover magical stories, exciting mysteries
-        and creative colouring adventures.
-        There is a new world waiting on every page!
+        Welcome to Vinod's Magical Books, a little
+        corner created for curious minds and imaginative
+        readers. Explore creative colouring adventures,
+        mysterious places and stories filled with
+        unexpected discoveries.
+
+        Whether you enjoy bringing illustrations to life
+        or stepping into a world of mystery, there is
+        something waiting for you here.
+
+        Take your time, explore the collection and
+        let every page open a new possibility.
     </p>
 
     <a href="#books" class="main-button">
-        Explore My Books ✨
+        Discover the Collection
     </a>
 
 </section>
 
-<!-- BOOKS -->
+<!-- BOOK COLLECTION -->
 
 <section class="books-section reveal" id="books">
 
+    <div class="section-label">
+        THE BOOK COLLECTION
+    </div>
+
     <h2 class="section-title">
-        ✧ Explore My Books ✧
+        Discover Your Next Adventure
     </h2>
+
+    <p class="section-description">
+        A collection of creativity, imagination,
+        mystery and unforgettable discoveries.
+    </p>
 
     <div class="books">
 
@@ -513,19 +817,23 @@ footer {
         <div class="book">
 
             <div class="book-cover">
-                <div class="cover-placeholder">🎨</div>
+
+                <div class="cover-placeholder">✿</div>
+
             </div>
 
             <h3>Creative Colouring Books</h3>
 
             <p>
-                Enjoy creative colouring adventures
-                with fun illustrations and designs.
+                Step into a creative world of colours,
+                illustrations and imaginative designs.
+                A lovely collection for anyone who enjoys
+                artistic adventures.
             </p>
 
             <a href="https://www.amazon.com/dp/B0HQ53HL1S"
                target="_blank" rel="noopener noreferrer">
-                View Book
+                Explore Book
             </a>
 
         </div>
@@ -535,19 +843,23 @@ footer {
         <div class="book">
 
             <div class="book-cover">
-                <div class="cover-placeholder">🌙</div>
+
+                <div class="cover-placeholder">☾</div>
+
             </div>
 
             <h3>Midnight Frights</h3>
 
             <p>
-                Three spooky stories filled with
-                mystery, suspense and surprises.
+                Enter a world of spooky stories,
+                mysterious happenings and surprising
+                discoveries. Three tales await readers
+                who enjoy a little suspense.
             </p>
 
             <a href="https://www.amazon.com/dp/B0HSN2KHR1"
                target="_blank" rel="noopener noreferrer">
-                View Book
+                Explore Book
             </a>
 
         </div>
@@ -557,19 +869,23 @@ footer {
         <div class="book">
 
             <div class="book-cover">
-                <div class="cover-placeholder">🏚️</div>
+
+                <div class="cover-placeholder">⌂</div>
+
             </div>
 
             <h3>The Secret of Blackwood Factory</h3>
 
             <p>
-                Explore a mysterious factory
-                and uncover its hidden secrets.
+                Discover the secrets of a mysterious
+                factory. Follow the clues, explore the
+                unknown and uncover a story filled
+                with adventure.
             </p>
 
             <a href="https://www.amazon.com/dp/B0HSWK3GKP"
                target="_blank" rel="noopener noreferrer">
-                View Book
+                Explore Book
             </a>
 
         </div>
@@ -578,18 +894,54 @@ footer {
 
 </section>
 
+<!-- QUOTE -->
+
+<section class="quote-section reveal">
+
+    <p>
+        "Between the pages of a book is a beautiful
+        place to get lost."
+    </p>
+
+    <span>THE MAGIC OF READING</span>
+
+</section>
+
 <!-- ABOUT -->
 
 <section class="about reveal" id="about">
 
-    <h2>About My Book World</h2>
+    <div class="about-content">
 
-    <p>
-        Welcome to Vinod's Magical Books!
-        This is a place for readers who love
-        creativity, imagination, adventure and mystery.
-        Explore the collection and discover your next read.
-    </p>
+        <div class="section-label">
+            THE STORY BEHIND THE COLLECTION
+        </div>
+
+        <h2>About Vinod's Magical Books</h2>
+
+        <p>
+            Vinod's Magical Books is a creative space
+            built around the joy of imagination,
+            storytelling and discovery.
+
+            The collection brings together different
+            reading experiences, from colourful
+            illustrations and creative adventures to
+            spooky tales and mysterious journeys.
+
+            Every book represents a new idea, a new
+            experience and an opportunity to explore
+            something different.
+
+            This website is a place to discover the
+            collection, learn about the books and
+            find your next reading adventure.
+
+            Thank you for visiting and being a part
+            of this little world of imagination.
+        </p>
+
+    </div>
 
 </section>
 
@@ -597,9 +949,20 @@ footer {
 
 <footer>
 
-    <p>© 2026 Vinod's Magical Books</p>
+    <div class="footer-decoration">
+        ✧ · ✦ · ✧
+    </div>
 
-    <p>Created with imagination and creativity.</p>
+    <h2>Vinod's Magical Books</h2>
+
+    <p>
+        Stories, imagination and creativity.
+    </p>
+
+    <p>
+        © 2026 Vinod's Magical Books.
+        All rights reserved.
+    </p>
 
 </footer>
 
@@ -607,62 +970,87 @@ footer {
 
 <script>
 
-/* FLOATING SPARKLES */
+/* FLOATING MAGICAL PARTICLES */
 
-const symbols = ["✦", "✧", "✶", "⋆"];
+const particleContainer =
+    document.getElementById("particles");
 
-for (let i = 0; i < 18; i++) {
+const particleSymbols = [
+    "✧", "✦", "⋆", "·", "✶"
+];
 
-    const sparkle = document.createElement("span");
+const reduceMotion = window.matchMedia(
+    "(prefers-reduced-motion: reduce)"
+).matches;
 
-    sparkle.className = "sparkle";
-    sparkle.textContent = symbols[i % symbols.length];
+if (!reduceMotion) {
 
-    sparkle.style.left = Math.random() * 100 + "vw";
-    sparkle.style.top = Math.random() * 100 + "vh";
+    for (let i = 0; i < 22; i++) {
 
-    sparkle.style.fontSize =
-        (10 + Math.random() * 15) + "px";
+        const particle =
+            document.createElement("span");
 
-    sparkle.style.animationDelay =
-        Math.random() * 5 + "s";
+        particle.className = "particle";
 
-    sparkle.style.animationDuration =
-        (4 + Math.random() * 4) + "s";
+        particle.textContent =
+            particleSymbols[
+                i % particleSymbols.length
+            ];
 
-    document.body.appendChild(sparkle);
+        particle.style.left =
+            Math.random() * 100 + "%";
+
+        particle.style.fontSize =
+            (10 + Math.random() * 13) + "px";
+
+        particle.style.animationDuration =
+            (12 + Math.random() * 15) + "s";
+
+        particle.style.animationDelay =
+            Math.random() * 15 + "s";
+
+        particleContainer.appendChild(particle);
+
+    }
 
 }
 
-/* SCROLL ANIMATION */
+/* SCROLL REVEAL */
 
-const observer = new IntersectionObserver(
-    (entries) => {
+const revealObserver =
+    new IntersectionObserver(
 
-        entries.forEach(entry => {
+        (entries, observer) => {
 
-            if (entry.isIntersecting) {
+            entries.forEach(entry => {
 
-                entry.target.classList.add("visible");
+                if (entry.isIntersecting) {
 
-                observer.unobserve(entry.target);
+                    entry.target.classList.add(
+                        "visible"
+                    );
 
-            }
+                    observer.unobserve(entry.target);
 
-        });
+                }
 
-    },
-    {
-        threshold: 0.12
+            });
+
+        },
+
+        {
+            threshold: 0.12
+        }
+
+    );
+
+document.querySelectorAll(".reveal").forEach(
+    element => {
+        revealObserver.observe(element);
     }
 );
-
-document.querySelectorAll(".reveal").forEach(element => {
-    observer.observe(element);
-});
 
 </script>
 
 </body>
 </html>
-
