@@ -1,0 +1,507 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Vinod's Magical Books</title>
+<meta name="description" content="Discover colouring books, horror stories and magical mysteries at Vinod's Magical Books.">
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+    font-family: Georgia, serif;
+    background: #fff5fc;
+    color: #49315e;
+    overflow-x: hidden;
+}
+
+nav {
+    padding: 20px 7%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #fffaff;
+    position: sticky;
+    top: 0;
+    z-index: 10;
+    box-shadow: 0 3px 18px #b68bc522;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    color: #8754a5;
+}
+
+nav a {
+    color: #684477;
+    text-decoration: none;
+    margin-left: 22px;
+    font-family: Arial, sans-serif;
+    font-size: 14px;
+}
+
+nav a:hover { color: #d276ad; }
+
+.hero {
+    min-height: 570px;
+    padding: 65px 7%;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    align-items: center;
+    gap: 55px;
+    background: linear-gradient(120deg, #f8e5f3, #eee4ff, #fff0f7);
+}
+
+.art-panel {
+    height: 420px;
+    border-radius: 35px;
+    background: linear-gradient(145deg, #e5d3f2, #f8e2ee);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    overflow: hidden;
+}
+
+.sun {
+    position: absolute;
+    width: 145px;
+    height: 145px;
+    border-radius: 50%;
+    background: #fff4d6;
+    top: 35px;
+    right: 45px;
+    box-shadow: 0 0 60px #fff5c9;
+}
+
+.star {
+    position: absolute;
+    color: #a87ac3;
+    font-size: 25px;
+    animation: twinkle 2s infinite alternate;
+}
+
+.star.one { left: 12%; top: 20%; }
+.star.two { right: 13%; bottom: 22%; }
+.star.three { left: 20%; bottom: 16%; }
+
+@keyframes twinkle {
+    from { opacity: .3; transform: scale(.8); }
+    to { opacity: 1; transform: scale(1.2); }
+}
+
+/* Illustrated boy animation */
+.boy {
+    width: 290px;
+    max-width: 90%;
+    z-index: 2;
+    animation: boyFloat 4s ease-in-out infinite;
+    transform-origin: center;
+}
+
+@keyframes boyFloat {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-13px); }
+}
+
+.boy svg { width: 100%; height: auto; overflow: visible; }
+
+.book {
+    transform-origin: center;
+    animation: bookMove 3s ease-in-out infinite;
+}
+
+@keyframes bookMove {
+    0%, 100% { transform: rotate(-3deg); }
+    50% { transform: rotate(3deg); }
+}
+
+.hero-copy .eyebrow {
+    letter-spacing: 5px;
+    font: 12px Arial, sans-serif;
+    color: #9863ad;
+    margin-bottom: 25px;
+}
+
+.hero h1 {
+    font-size: clamp(37px, 5vw, 62px);
+    line-height: 1.12;
+    font-weight: normal;
+    margin-bottom: 25px;
+}
+
+.hero-copy p {
+    font: 16px/2 Arial, sans-serif;
+    color: #655274;
+    margin-bottom: 20px;
+}
+
+.main-button {
+    display: inline-block;
+    background: #49315e;
+    color: white;
+    padding: 19px 32px;
+    border-radius: 40px;
+    text-decoration: none;
+    font: bold 13px Arial, sans-serif;
+    margin-top: 12px;
+    transition: .3s;
+}
+
+.main-button:hover {
+    background: #9563aa;
+    transform: translateY(-4px);
+    box-shadow: 0 10px 25px #9563aa44;
+}
+
+section {
+    padding: 85px 8%;
+    text-align: center;
+}
+
+.section-title {
+    font-size: 39px;
+    color: #70458b;
+    margin-bottom: 15px;
+}
+
+.subtitle {
+    color: #92799e;
+    font: 15px/1.8 Arial, sans-serif;
+    margin-bottom: 45px;
+}
+
+.books {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 28px;
+    max-width: 1050px;
+    margin: auto;
+}
+
+.book-card {
+    background: white;
+    border: 1px solid #f0dff1;
+    padding: 25px;
+    border-radius: 23px;
+    box-shadow: 0 8px 30px #a77eb51a;
+    transition: .3s;
+}
+
+.book-card:hover {
+    transform: translateY(-9px);
+    box-shadow: 0 15px 35px #a77eb533;
+}
+
+.cover {
+    height: 235px;
+    border-radius: 12px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+    padding: 20px;
+    margin-bottom: 23px;
+    color: white;
+    box-shadow: inset 0 0 30px #ffffff22;
+}
+
+.cover h3 {
+    font-size: 25px;
+    line-height: 1.4;
+}
+
+.cover p {
+    font: 12px Arial, sans-serif;
+    margin-top: 15px;
+}
+
+.colouring { background: linear-gradient(140deg,#a8a0d9,#e6a9d1); }
+.horror { background: linear-gradient(140deg,#33243f,#8d4e68); }
+.mystery { background: linear-gradient(140deg,#31576b,#8c86b4); }
+
+.book-card h3 {
+    font-size: 22px;
+    margin-bottom: 12px;
+}
+
+.book-card p {
+    color: #826d8d;
+    font: 14px/1.7 Arial, sans-serif;
+    min-height: 48px;
+}
+
+.book-button {
+    display: inline-block;
+    background: #70458b;
+    color: white;
+    text-decoration: none;
+    padding: 13px 24px;
+    border-radius: 30px;
+    margin-top: 20px;
+    font: 13px Arial, sans-serif;
+}
+
+.book-button:hover { background: #c17eae; }
+
+.about {
+    background: linear-gradient(120deg,#f1e5fb,#ffeaf4);
+}
+
+.about p {
+    max-width: 720px;
+    margin: auto;
+    font: 16px/2 Arial, sans-serif;
+    color: #705d7b;
+}
+
+footer {
+    padding: 40px 20px;
+    text-align: center;
+    background: #49315e;
+    color: white;
+    font: 13px/2 Arial, sans-serif;
+}
+
+footer a {
+    color: #f3d3ef;
+    text-decoration: none;
+}
+
+@media(max-width:750px) {
+    .hero {
+        grid-template-columns: 1fr;
+        padding: 40px 6%;
+        gap: 35px;
+    }
+
+    .art-panel { height: 350px; }
+    .hero-copy { text-align: center; }
+    nav { flex-direction: column; gap: 15px; }
+    nav a { margin: 0 8px; }
+    .hero h1 { font-size: 42px; }
+    section { padding: 60px 6%; }
+}
+</style>
+</head>
+
+<body>
+
+<nav>
+    <div class="logo">Vinod's Magical Books</div>
+    <div>
+        <a href="#home">Home</a>
+        <a href="#books">Books</a>
+        <a href="#about">About</a>
+    </div>
+</nav>
+
+<header class="hero" id="home">
+
+    <div class="art-panel">
+        <div class="sun"></div>
+        <span class="star one">✦</span>
+        <span class="star two">✧</span>
+        <span class="star three">✦</span>
+
+        <div class="boy">
+          <svg viewBox="0 0 300 350" xmlns="http://www.w3.org/2000/svg">
+
+            <!-- Body -->
+            <path d="M65 340 Q65 250 105 225 L195 225 Q235 250 235 340Z"
+                  fill="#7464a8"/>
+
+            <!-- Shirt -->
+            <path d="M115 230 L150 265 L185 230 L210 340 L90 340Z"
+                  fill="#f4d5eb"/>
+
+            <!-- Neck -->
+            <rect x="128" y="185" width="44" height="55"
+                  rx="15" fill="#d99b77"/>
+
+            <!-- Ears -->
+            <ellipse cx="83" cy="140" rx="18" ry="25" fill="#e9ae89"/>
+            <ellipse cx="217" cy="140" rx="18" ry="25" fill="#e9ae89"/>
+
+            <!-- Face -->
+            <ellipse cx="150" cy="135" rx="75" ry="92"
+                     fill="#edbd98"/>
+
+            <!-- Hair -->
+            <path d="M77 125 Q50 38 135 43
+                     Q210 15 225 105
+                     Q205 85 183 93
+                     Q155 52 130 91
+                     Q104 65 77 125Z"
+                  fill="#49302c"/>
+
+            <path d="M80 105 Q62 70 104 65
+                     Q119 42 145 67
+                     Q173 37 192 76
+                     Q220 72 222 115
+                     Q193 94 177 105
+                     Q146 80 119 105Z"
+                  fill="#5a3930"/>
+
+            <!-- Eyes -->
+            <ellipse cx="122" cy="143" rx="7" ry="10" fill="#382b30"/>
+            <ellipse cx="178" cy="143" rx="7" ry="10" fill="#382b30"/>
+            <circle cx="124" cy="140" r="2.5" fill="white"/>
+            <circle cx="180" cy="140" r="2.5" fill="white"/>
+
+            <!-- Eyebrows -->
+            <path d="M108 124 Q120 116 134 123"
+                  stroke="#51352e" stroke-width="5" fill="none" stroke-linecap="round"/>
+            <path d="M166 123 Q180 116 192 124"
+                  stroke="#51352e" stroke-width="5" fill="none" stroke-linecap="round"/>
+
+            <!-- Nose -->
+            <path d="M148 145 Q137 166 150 169"
+                  stroke="#c4876c" stroke-width="3" fill="none" stroke-linecap="round"/>
+
+            <!-- Smile -->
+            <path d="M130 184 Q150 202 171 184"
+                  stroke="#9c4f5c" stroke-width="4" fill="none" stroke-linecap="round"/>
+
+            <!-- Book held by boy -->
+            <g class="book">
+                <path d="M83 248 Q118 228 150 248
+                         Q180 228 217 248 L217 300
+                         Q180 280 150 301
+                         Q118 280 83 300Z"
+                      fill="#fff6d9" stroke="#8d70ac" stroke-width="4"/>
+
+                <path d="M150 248 L150 300"
+                      stroke="#a68abd" stroke-width="3"/>
+
+                <path d="M95 258 Q120 247 139 260"
+                      stroke="#c8a9c8" stroke-width="2" fill="none"/>
+                <path d="M162 260 Q185 247 205 258"
+                      stroke="#c8a9c8" stroke-width="2" fill="none"/>
+            </g>
+
+            <!-- Arms holding book -->
+            <path d="M95 247 Q60 255 91 285"
+                  stroke="#edbd98" stroke-width="19" fill="none" stroke-linecap="round"/>
+            <path d="M205 247 Q240 255 209 285"
+                  stroke="#edbd98" stroke-width="19" fill="none" stroke-linecap="round"/>
+
+          </svg>
+        </div>
+    </div>
+
+    <div class="hero-copy">
+        <div class="eyebrow">THE JOY OF READING</div>
+
+        <h1>Some adventures begin with just one page.</h1>
+
+        <p>
+            Reading can take us to places we have never visited
+            and introduce us to ideas we have never imagined.
+            A story can make an ordinary moment feel extraordinary.
+        </p>
+
+        <p>
+            At Vinod's Magical Books, we celebrate curiosity,
+            creativity and the excitement of discovering something new.
+        </p>
+
+        <a href="#books" class="main-button">
+            FIND YOUR NEXT READ →
+        </a>
+    </div>
+
+</header>
+
+<section id="books">
+
+    <h2 class="section-title">Explore Our Books</h2>
+
+    <p class="subtitle">
+        Three different worlds. Endless possibilities.
+        Find your next favourite adventure.
+    </p>
+
+    <div class="books">
+
+        <!-- COLOURING BOOK -->
+        <div class="book-card">
+            <div class="cover colouring">
+                <h3>Creative Colouring</h3>
+                <p>COLOUR • CREATE • IMAGINE</p>
+            </div>
+
+            <h3>Colouring Books</h3>
+            <p>Discover creativity, colours and wonderful illustrations.</p>
+
+            <a class="book-button"
+               href="https://www.amazon.in/dp/B0HQ53HL1S"
+               target="_blank" rel="noopener">
+                Explore Book →
+            </a>
+        </div>
+
+        <!-- HORROR BOOK -->
+        <div class="book-card">
+            <div class="cover horror">
+                <h3>Horror Stories</h3>
+                <p>MYSTERIES • SUSPENSE • STORIES</p>
+            </div>
+
+            <h3>Horror Book</h3>
+            <p>Enter a world of spooky stories and mysterious adventures.</p>
+
+            <a class="book-button"
+               href="https://www.amazon.in/dp/B0HSN2KHR1"
+               target="_blank" rel="noopener">
+                Explore Book →
+            </a>
+        </div>
+
+        <!-- BLACKWOOD FACTORY -->
+        <div class="book-card">
+            <div class="cover mystery">
+                <h3>Blackwood Factory</h3>
+                <p>UNLOCK THE MYSTERY</p>
+            </div>
+
+            <h3>The Secret of Blackwood Factory</h3>
+            <p>Discover secrets, clues and an exciting mystery.</p>
+
+            <a class="book-button"
+               href="https://www.amazon.in/dp/B0HSWK3GKP"
+               target="_blank" rel="noopener">
+                Explore Book →
+            </a>
+        </div>
+
+    </div>
+</section>
+
+<section class="about" id="about">
+
+    <h2 class="section-title">A Little About Us</h2>
+
+    <p>
+        Welcome to Vinod's Magical Books, a place where imagination
+        meets creativity. From colourful adventures to mysterious
+        stories, every book opens a door to a different world.
+        Thank you for being part of our reading journey.
+    </p>
+
+</section>
+
+<footer>
+    <p>Vinod's Magical Books</p>
+    <p>A little magic on every page.</p>
+    <p>© 2026 Vinod's Magical Books. All rights reserved.</p>
+</footer>
+
+</body>
+</html>
